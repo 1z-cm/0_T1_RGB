@@ -1,0 +1,24 @@
+# Ktuyaconf
+
+config OPERATING_SYSTEM
+    int "OPERATING_SYSTEM: set the operation system type"
+    range 0 120
+    default 100
+    ---help---
+    	0	   SYSTEM_SMALL_MEMORY_BEGIN
+    	1	   SYSTEM_REALTEK8710_1M
+    	2	   SYSTEM_REALTEK8710_2M
+    	3	   SYSTEM_NON_OS
+        98     SYSTEM_FREERTOS                 
+        99     SYSTEM_SMALL_MEMORY_END         
+        100    SYSTEM_LINUX                    
+        120    SYSTEM_LITEOS  
+        
+config LITTLE_END
+	int "LITTLE_END: little end mode"
+    range 0 1
+    default 1
+
+config ENABLE_FILE_SYSTEM
+	bool "ENABLE_FILE_SYSTEM: support file system"
+    default y

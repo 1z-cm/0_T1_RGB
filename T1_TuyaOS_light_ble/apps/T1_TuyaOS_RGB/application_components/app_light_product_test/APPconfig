@@ -1,0 +1,45 @@
+menuconfig ENABLE_LIGHT_PRODUCT_TEST
+    bool
+    default n
+    prompt "light factory production test function enable"
+
+if ENABLE_LIGHT_PRODUCT_TEST
+	comment "light factory production test configuration"
+		
+	config ENABLE_LIGHT_REPEAT_CLASSIC_TEST
+		int
+		range 0 1
+		default 0
+		prompt "repeat to enter the classic product test enable"
+
+	config ENABLE_LIGHT_AGING_TEST
+		int
+		range 0 1
+		default 1
+		prompt "aging test whether to enable"
+
+
+	if (ENABLE_LIGHT_AGING_TEST = 1)
+		menu "aging test settings"
+
+		config LIGHT_COLORFUL_AGING_TIME
+			int
+			range 0 40
+			default 20
+			prompt "color light aging time (unit:min)"
+	
+		config LIGHT_WHITE_AGING_TIME
+			int
+			range 0 40
+			default 20
+			prompt "white light aging time (unit:min)"
+
+		config LIGHT_WARM_AGING_TIME
+			int
+			range 0 40
+			default 20
+			prompt "warm light aging time (unit:min)"
+
+		endmenu				
+	endif						
+endif

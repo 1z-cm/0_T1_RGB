@@ -1,0 +1,62 @@
+config ENABLE_LIGHT_BLE
+	bool
+	prompt "ble function enable"
+	default y
+	help
+	BLE功能
+
+if (ENABLE_LIGHT_BLE)
+
+menu "ble config settings"
+
+    config ENABLE_LIGHT_BLE_DATA_HANDLE
+        bool
+        prompt "ble data handle enable"
+        default n
+        help
+        ble数据处理使能
+
+    if (ENABLE_LIGHT_BLE_DATA_HANDLE)
+
+    config ENABLE_LIGHT_BLE_REMOTE
+        bool
+        prompt "ble remote enable"
+        default n
+        help
+        BLE遥控器使能
+
+    config ENABLE_LIGHT_BLE_USER_REMOTE
+        bool
+        prompt "ble user remote enable"
+        default n
+        help
+        BLE自定义遥控器使能
+
+    config LIGHT_BLE_SCAN_TIME
+        int
+        prompt "ble scan time(s)"
+        range 0 600
+        default 180
+        help
+        ble扫描时间
+
+    config ENABLE_LIGHT_BLE_BROADCAST
+        bool
+        prompt "ble broadcast enable"
+        default n
+        help
+        ble广播使能
+
+    config LIGHT_BLE_BROADCAST_TIME
+        int
+        prompt "ble broadcast time(s)"
+        range 0 600
+        default 180
+        depends on ENABLE_LIGHT_BLE_BROADCAST
+        help
+        ble广播时间
+
+    endif
+
+endmenu	
+endif

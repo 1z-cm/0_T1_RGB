@@ -1,0 +1,4 @@
+# Ktuyaconf
+config ENABLE_I2S
+    bool "ENABLE_I2S: support i2s"
+	default n	

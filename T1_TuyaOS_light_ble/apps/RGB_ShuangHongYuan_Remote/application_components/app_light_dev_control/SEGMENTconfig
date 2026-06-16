@@ -1,0 +1,257 @@
+config ENABLE_LIGHT_SEGMENT_DIMMING_SHOW
+	bool
+	prompt "segment dimming show enable"
+	default n
+	help
+	分段调光显示功能
+
+if (ENABLE_LIGHT_SEGMENT_DIMMING_SHOW)
+
+menu "segment dimming config settings"
+
+	config LIGHT_SEGMENT_DIMMING_SHOW_DP
+		int
+		prompt "segment dimming show dp"
+		depends on ENABLE_LIGHT_SEGMENT_DIMMING_SHOW
+		range 0 999
+		default 52
+		help
+		分段调光显示的 dp
+
+	config LIGHT_SEGMENT_DIMMING_NUM
+		int 
+		prompt "segment dimming num settings"
+		range 0 5
+		default 0  
+		help
+		段数
+
+	if (LIGHT_SEGMENT_DIMMING_NUM = 1)
+		config ENABLE_LIGHT_SEGMENT_1
+			int "segment 1 enable"
+			range 1 1
+			default 1
+			help
+			第1段使能
+	endif
+
+	if (LIGHT_SEGMENT_DIMMING_NUM = 2)
+		config ENABLE_LIGHT_SEGMENT_1
+			int "segment 1 enable"
+			range 1 1
+			default 1
+			help
+			第1段使能
+
+		config ENABLE_LIGHT_SEGMENT_2
+			int "segment 2 enable"
+			range 1 1
+			default 1
+			help
+			第2段使能
+	endif
+
+	if (LIGHT_SEGMENT_DIMMING_NUM = 3)
+		config ENABLE_LIGHT_SEGMENT_1
+			int "segment 1 enable"
+			range 1 1
+			default 1
+			help
+			第1段使能
+
+		config ENABLE_LIGHT_SEGMENT_2
+			int "segment 2 enable"
+			range 1 1
+			default 1
+			help
+			第2段使能
+
+		config ENABLE_LIGHT_SEGMENT_3
+			int "segment 3 enable"
+			range 1 1
+			default 1
+			help
+			第3段使能		
+	endif
+
+	if (LIGHT_SEGMENT_DIMMING_NUM = 4)
+		config ENABLE_LIGHT_SEGMENT_1
+			int "segment 1 enable"
+			range 1 1
+			default 1
+			help
+			第1段使能
+
+		config ENABLE_LIGHT_SEGMENT_2
+			int "segment 2 enable"
+			range 1 1
+			default 1
+			help
+			第2段使能
+
+		config ENABLE_LIGHT_SEGMENT_3
+			int "segment 3 enable"
+			range 1 1
+			default 1
+			help
+			第3段使能
+
+		config ENABLE_LIGHT_SEGMENT_4
+			int "segment 4 enable"
+			range 1 1
+			default 1
+			help
+			第4段使能
+	endif
+
+	if (LIGHT_SEGMENT_DIMMING_NUM = 5)
+		config ENABLE_LIGHT_SEGMENT_1
+			int "segment 1 enable"
+			range 1 1
+			default 1
+			help
+			第1段使能
+
+		config ENABLE_LIGHT_SEGMENT_2
+			int "segment 2 enable"
+			range 1 1
+			default 1
+			help
+			第2段使能
+
+		config ENABLE_LIGHT_SEGMENT_3
+			int "segment 3 enable"
+			range 1 1
+			default 1
+			help
+			第3段使能
+
+		config ENABLE_LIGHT_SEGMENT_4
+			int "segment 4 enable"
+			range 1 1
+			default 1
+			help
+			第4段使能
+
+		config ENABLE_LIGHT_SEGMENT_5
+			int "segment 5 enable"
+			range 1 1
+			default 1
+			help
+			第5段使能
+	endif			
+
+	################### segment dimming 1 2 3 4 5 param ####################
+	if (ENABLE_LIGHT_SEGMENT_1 = 1)
+		menu  "segment 1 config param menu"
+
+		config SEGMENT_1_BRIGHT
+			int
+			prompt "segment 1 bright"
+			range 0 100
+			default 1
+			help
+			第1段亮度%
+
+		config SEGMENT_1_TEMP
+			int
+			prompt "segment 1 temperture"
+			range 0 100
+			default 0
+			help
+			第1段色温%
+
+		endmenu
+	endif
+
+	if (ENABLE_LIGHT_SEGMENT_2 = 1)
+		menu  "segment 2 config param menu"
+
+		config SEGMENT_2_BRIGHT
+			int
+			prompt "segment 2 bright"
+			range 0 100
+			default 50
+			help
+			第2段亮度%
+
+		config SEGMENT_2_TEMP
+			int
+			prompt "segment 2 temperture"
+			range 0 100
+			default 50
+			help
+			第2段色温%
+
+		endmenu
+	endif
+	
+	if (ENABLE_LIGHT_SEGMENT_3 = 1)
+		menu  "segment 3 config param menu"
+
+		config SEGMENT_3_BRIGHT
+			int
+			prompt "segment 3 bright"
+			range 0 100
+			default 100
+			help
+			第3段亮度%
+
+		config SEGMENT_3_TEMP
+			int
+			prompt "segment 3 temperture"
+			range 0 100
+			default 100
+			help
+			第3段色温%
+
+		endmenu
+	endif
+
+	if (ENABLE_LIGHT_SEGMENT_4 = 1)
+		menu  "segment 4 config param menu"
+
+		config SEGMENT_4_BRIGHT
+			int
+			prompt "segment 4 bright"
+			range 0 100
+			default 100
+			help
+			第4段亮度%
+
+		config SEGMENT_4_TEMP
+			int
+			prompt "segment 4 temperture"
+			range 0 100
+			default 20
+			help
+			第4段色温%
+
+		endmenu
+	endif
+
+	if (ENABLE_LIGHT_SEGMENT_5 = 1)
+		menu  "segment 5 config param menu"
+
+		config SEGMENT_5_BRIGHT
+			int
+			prompt "segment 5 bright"
+			range 0 100
+			default 100
+			help
+			第5段亮度%
+
+		config SEGMENT_5_TEMP
+			int
+			prompt "segment 5 temperture"
+			range 0 100
+			default 40
+			help
+			第5段色温%
+
+		endmenu
+	endif
+
+	################ button 1 2 3 4 param end ####################
+endmenu	
+endif

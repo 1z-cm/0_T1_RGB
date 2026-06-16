@@ -1,0 +1,66 @@
+menuconfig ENABLE_DIMMER_SCENE
+	bool
+	prompt "light dimmer scene function enable"
+	default y
+	help
+	灯光场景
+
+if (ENABLE_DIMMER_SCENE)
+	comment "light scene configuration"
+
+	config ENABLE_DIMMER_STANDARD_SCENE
+		bool
+		prompt "light dimmer standard scene function enable"
+		default y
+		help
+		标准场景使能
+
+	config DIMMER_SCENE_STANDARD_DP
+		int
+		prompt "light scene dpid"
+		range 1 999
+		default 25
+		depends on ENABLE_DIMMER_STANDARD_SCENE
+		help
+		标准场景DP
+
+	config ENABLE_DIMMER_MIXED_SCENE
+		bool
+		prompt "mixed scene enable"
+		default n
+		help
+		混光场景使能
+
+	config DIMMER_MIXED_SCENE_DP
+		int
+		range 1 255
+		default 36
+		prompt "mixed scene dpid"
+		depends on ENABLE_DIMMER_MIXED_SCENE
+		help
+		混光DP
+
+	config ENABLE_DIMMER_CANDLE_SCENE
+		bool
+		prompt "candle scene enable"
+		default n
+		help
+		模拟烛光场景使能
+
+	config DIMMER_CANDLE_SCENE_DP
+		int
+		range 1 255
+		default 82
+		prompt "candle scene dpid"
+		depends on ENABLE_DIMMER_CANDLE_SCENE
+		help
+		模拟烛光DP
+
+	config ENABLE_DIMMER_FIRE_SCENE
+		bool
+		prompt "fire scene enable (for strip)"
+		default n
+		depends on !ENABLE_DIMMER_CANDLE_SCENE
+		help
+		全彩灯带模拟火焰场景使能
+endif

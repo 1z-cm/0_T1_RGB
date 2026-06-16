@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_NB
+    bool "ENABLE_NB: support nb"
+    default n
+

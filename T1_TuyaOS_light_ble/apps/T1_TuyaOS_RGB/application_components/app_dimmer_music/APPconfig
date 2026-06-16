@@ -1,0 +1,109 @@
+menuconfig ENABLE_DIMMER_MUSIC
+	bool
+	prompt "light dimmer music function enable"
+	default y
+	help
+	音乐功能使能
+
+if (ENABLE_DIMMER_MUSIC)
+	comment "light music configuration"
+	config ENABLE_DIMMER_REAL_MUSIC
+		bool
+		prompt "online music enable"
+		default y
+		help
+		在线音乐律动使能
+		
+	if (ENABLE_DIMMER_REAL_MUSIC)
+		config DIMMER_REAL_MUSIC_DP
+			int
+			prompt "online music dpid"
+			range 1 999
+			default 27
+			help
+			在线音乐律动dpid
+		
+	endif
+
+	config ENABLE_DIMMER_LOCAL_MUSIC
+		bool
+		prompt "local music enable"
+		default y
+		help
+		本地音乐使能
+
+	if (ENABLE_DIMMER_LOCAL_MUSIC)
+		config DIMMER_LOCAL_MUSIC_DP
+			int
+			prompt "dimmer local music dpid"
+			range 1 999
+			default 42
+			help
+			全彩本地音乐DP
+	endif
+
+	if (ENABLE_DIMMER_LOCAL_MUSIC)
+		config LIGHT_MIC_NAME
+			string
+			prompt "sample voice device name"
+			default "mic_dev"
+			help
+			声音采集设备名字
+			
+		config LIGHT_ADC_NUM
+			int 
+			range 0 5
+			default 0
+			prompt "ADC channel"
+			help
+			ADC 通道
+
+		config LIGHT_ADC_PIN
+			int 
+			range 0 60
+			default 23
+			prompt "ADC pin"
+			help
+			ADC 引脚	
+		
+		config LIGHT_ADC_MAX
+			int 
+			range 1024 4096
+			default 4096
+			prompt "quantify precision for ADC"  
+			help
+			ADC 最大量程
+
+		config LIGHT_MIC_VOLTAGE_RANGE
+			int 
+			range 0 3300
+			default 2400
+			prompt "Microphone voltage range"
+			help
+			麦克风电压量程, unit:mV 
+
+		config LIGHT_MIC_VTH_MIN
+			int 
+			range 0 100
+			default 8
+			prompt "Microphone minimum threshold voltage"
+			help
+			麦克风采集最小阈值百分比 unit:%
+
+		config LIGHT_MIC_VTH_MAX
+			int 
+			range 1 100
+			default 41  
+			prompt "Microphone maximum threshold voltage"
+			help
+			麦克风采集最大阈值百分比 unit:%
+
+		config LIGHT_MIC_VPROD
+			int 
+			range 0 100
+			default 16  
+			prompt "Microphone prodtest valid voltage"
+			help
+			麦克风产测有效电压 unit:%
+	endif
+endif

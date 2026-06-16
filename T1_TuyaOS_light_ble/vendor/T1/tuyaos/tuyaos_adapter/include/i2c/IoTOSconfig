@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_I2C
+    bool "ENABLE_I2C: support i2c"
+    default n
+	

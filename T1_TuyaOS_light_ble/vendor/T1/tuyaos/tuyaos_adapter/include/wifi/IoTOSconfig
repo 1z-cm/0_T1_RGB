@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+menuconfig ENABLE_WIFI
+    bool "ENABLE_WIFI: support wi-fi"
+    default n
+

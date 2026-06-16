@@ -1,0 +1,47 @@
+menu "device Power_On reset configuration"
+
+config ENABLE_DEV_RESET_POWER_ON
+    bool
+    default y
+    prompt "device reset when the times of Power_On over limit"
+    help
+    设备上下电重置
+
+config DEV_POWER_ON_NUM
+    int
+    range 3 10 
+    default 3
+    prompt "the limit times of Power_On"
+    depends on ENABLE_DEV_RESET_POWER_ON
+    help
+    设备连续上电的次数, 达到该次数后设备会重置
+
+config DEV_POWER_ON_ADDITION_NUM
+    int
+    range 0 10 
+    default 0
+    prompt "the addition times of Power_On"
+    depends on ENABLE_DEV_RESET_POWER_ON
+    help
+    设备连续上电的追加次数, 该参数与设备激活相关, 设备激活后连续上电会追加该次数 
+
+
+config DEV_POWER_ON_STORAGE_MODE
+    int
+    range 0 1 
+    default 0
+    prompt "0: raw 1: ufile"
+    depends on ENABLE_DEV_RESET_POWER_ON
+    help
+    设备重置次数保存方式, 0 裸写 flash, 1保存在ufile中
+
+config DEV_DEF_COUNT_RST_PARTINTION_START
+    hex
+    default 0x1EB000
+    prompt "device count flash address"
+    depends on ENABLE_DEV_RESET_POWER_ON
+    help
+    设备重置次数保存在flash中的地址
+
+
+endmenu

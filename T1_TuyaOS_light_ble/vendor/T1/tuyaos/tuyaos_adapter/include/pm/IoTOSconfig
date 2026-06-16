@@ -1,0 +1,5 @@
+# Ktuyaconf
+
+config ENABLE_PM
+    bool  "ENABLE_PM: support power manage"
+    default n

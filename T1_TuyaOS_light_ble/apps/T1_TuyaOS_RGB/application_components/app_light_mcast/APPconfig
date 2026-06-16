@@ -1,0 +1,7 @@
+config ENABLE_LIGHT_MCAST
+	bool
+	prompt "Multicast function enable"
+	default n
+	help
+	局域网Multicast功能
+

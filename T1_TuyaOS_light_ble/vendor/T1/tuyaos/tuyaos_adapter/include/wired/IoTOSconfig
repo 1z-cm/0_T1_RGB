@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_WIRED
+    bool "ENABLE_WIRED: support wired"
+    default n
+

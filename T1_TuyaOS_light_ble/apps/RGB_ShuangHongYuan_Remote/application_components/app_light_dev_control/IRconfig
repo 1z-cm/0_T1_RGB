@@ -1,0 +1,87 @@
+config ENABLE_LIGHT_IR
+	bool
+	prompt "IR function enable"
+	default n
+	help
+	按键功能
+
+if (ENABLE_LIGHT_IR)
+
+menu "IR config settings"
+
+	config LIGHT_IR_NAME
+		string
+		default "light_ir"
+		prompt "light ir name"
+		help
+		light ir name 
+
+    config LIGHT_IR_RECV_PIN
+        int
+        prompt "LIGHT IR RECV PIN"
+        default 23
+        help
+        红外接收引脚
+
+    config LIGHT_IR_TASK_SIZE
+        int
+        range 1024 8192
+        prompt "LIGHT IR TASK SIZE"
+        default 1024
+        help
+        红外接收任务栈大小
+
+    config LIGHT_IR_ENDIAN
+        int
+        range 0 1
+        prompt "LIGHT IR ENDIAN"
+        default 0
+        help
+        红外数据大小端
+
+    config LIGHT_IR_LEADER_CODE_ERR
+        int
+        prompt "LIGHT IR LEADER CODE ERROR"
+        default 20
+        help
+        红外引导码误差
+
+    config LIGHT_IR_START_CODE_ERR
+        int
+        prompt "LIGHT IR START CODE ERROR"
+        default 20
+        help
+        红外起始码误差
+
+    config LIGHT_IR_LOGIC_CODE0_ERR
+        int
+        prompt "LIGHT IR LOGIC CODE0 ERROR"
+        default 20
+        help
+        红外用户码0误差
+
+    config LIGHT_IR_LOGIC_CODE1_ERR
+        int
+        prompt "LIGHT IR LOGIC CODE1 ERROR"
+        default 20
+        help
+        红外用户码1误差
+
+    config LIGHT_IR_REPEAT_CODE_ERR
+        int
+        prompt "LIGHT IR REPEAT CODE ERROR"
+        default 0
+        help
+        红外重复码误差
+
+    config LIGHT_IR_NUM_MAX
+        int
+        range 1 44
+        prompt "ir button num"
+        default 44
+        help
+        红外按键个数
+
+
+endmenu	
+endif

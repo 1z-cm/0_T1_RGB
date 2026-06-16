@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_GPIO
+    bool "ENABLE_GPIO: support gpio"
+	default n
+

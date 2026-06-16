@@ -1,0 +1,137 @@
+menuconfig ENABLE_DIMMER_PAINT
+    bool
+    prompt "light dimmer paint function enable"
+    default y
+    help
+    照明全彩控制
+
+if (ENABLE_DIMMER_PAINT)
+    config DIMMING_DEFAULT_GRADUAL_TIME
+        int
+        prompt "dimming default gradual time unit:ms"
+        range 0 5000
+        default 800
+        help
+        渐变时间(ms) 0 表示不渐变,直接跳变
+
+    config ENABLE_DIMMING_PAINT_WHITE_CONTROL
+        bool
+        prompt "dimming white control enable"
+        default y
+        help
+        使能白光控制
+
+    config DIMMER_PAINT_BRIGHT_DP
+        int			
+        range 1 999
+        default 22
+        prompt "dimming white bright dpid"
+        depends on ENABLE_DIMMING_PAINT_WHITE_CONTROL
+        help
+        白光亮度DP设置
+
+    config DIMMER_PAINT_TEMPER_DP
+        int			
+        range 1 999
+        default 23
+        prompt "dimming white temper dpid"
+        depends on ENABLE_DIMMING_PAINT_WHITE_CONTROL
+        help
+        白光色温DP设置
+
+    config ENABLE_DIMMING_PAINT_COLOR_CONTROL
+        bool
+        prompt "dimming color control enable"
+        default y
+        help
+        使能彩光控制
+
+    config DIMMER_PAINT_COLOR_DP
+        int			
+        range 1 999
+        default 24
+        prompt "dimming color dpid"
+        depends on ENABLE_DIMMING_PAINT_COLOR_CONTROL
+        help
+        彩光DP设置
+
+    config DIMMER_DEBUG_GAMMA_DP
+        int			
+        range 1 999
+        default 29
+        prompt "dimming gamma debug dpid"
+        help
+        gamma调试DP
+
+    config DIMMER_REALTIME_PAINT_DP
+        int			
+        range 1 999
+        default 28
+        prompt "dimmer real-time paint dpid"
+        help
+        实时控制DP
+
+    config ENABLE_DIMMING_MIXD_WHITE_COLOR
+        bool
+        prompt "dimming mixed white color enable"
+        default n
+        help
+        使能白光与彩光混合开启
+
+    config DIMMER_MIXED_WHITE_COLOR_DP
+        int			
+        range 1 999
+        default 51
+        prompt "dimming mixed white color dpid"
+        depends on ENABLE_DIMMING_MIXD_WHITE_COLOR
+        help
+        混光DP:白光彩光混合开启
+
+    config LIGHT_BRIGHT_STEP
+        int
+        range 5 100
+        default 20
+        prompt "light bright step val uint:%"
+        help
+        单步调亮度步进
+
+    config LIGHT_TEMPER_STEP
+        int
+        range 5 100
+        default 20
+        prompt "light temper step val uint:%"
+        help
+        单步调色温步进
+
+    config LIGHT_STEPLESS_BRIGHT_RATE
+        int
+        range 5 100
+        default 20
+        prompt "light stepless bright rate uint:%"
+        help
+        亮度无极速率
+
+    config LIGHT_STEPLESS_BRIGHT_TIME
+        int
+        range 1000 10000
+        default 5000
+        prompt "light stepless bright time:ms"
+        help
+        亮度无极时间
+
+    config LIGHT_STEPLESS_COLOR_RATE
+        int
+        range 5 100
+        default 20
+        prompt "light color stepless bright step rate uint:%"
+        help
+        彩光无极速率
+
+    config LIGHT_STEPLESS_COLOR_TIME
+        int
+        range 1000 10000
+        default 5000
+        prompt "light color stepless val step timer:ms"
+        help
+        彩光无极速率	
+endif

@@ -1,0 +1,277 @@
+menu "light device control configuration"
+    
+    config ENABLE_LIGHT_NET_CHANNEL_PRIORITY
+        bool
+        prompt "light net channel priority enable"
+        default n
+        help
+        灯光设备网络通道优先级使能
+
+    config LIGHT_NET_CHANNEL_PRIORITY
+        int
+        prompt "light net channel priority:LAN MQTT BLE"
+        range 0 5
+        default 0
+        depends on ENABLE_LIGHT_NET_CHANNEL_PRIORITY
+        help
+        灯光设备网络通道优先级 0: LAN>MQTT>BLE  1: BLE>LAN>MQTT  2: MQTT>LAN>BLE  3: LAN>BLE>MQTT  4: BLE>MQTT>LAN  5: MQTT>BLE>LAN
+
+    config LIGHT_SWITCH_DP
+        int
+        prompt "device power switch dpid"
+        range 0 999
+        default 20
+        help
+        开关DP
+
+    config ENABLE_LIGHT_NIGHT
+        bool
+        prompt "independent night light enable"
+        default n
+        help
+        独立夜灯功能
+
+    if (ENABLE_LIGHT_NIGHT)
+
+        config LIGHT_NIGHT_DP
+            int
+            prompt "night light dp"
+            range 0 999
+            default 53
+            help
+            独立夜灯dp
+
+        config LIGHT_NIGHT_PIN
+            int 
+            prompt "night light pin"
+            range 0 30
+            default 14
+            help
+            独立夜灯引脚
+
+        config LIGHT_NIGHT_PIN_LEVEL
+            int 
+            prompt "night light pin active level"
+            range 0 1
+            default 1
+            help
+            独立夜灯有效电平
+    endif
+
+    config SWITCH_GRADUAL_DEF_TIME_MS
+        int
+        prompt "device power switch default gradual time"
+        range 0 5000
+        default 800
+        help
+        默认渐变时间 0 表示不渐变, 直接跳变
+
+    config LIGHT_CFG_GRADUAL_SWITCH_TIME_DP
+        int
+        prompt "config the time of the gradient switch dpid, 0: not use this dp"
+        range 0 999
+        default 35
+        help
+        开关渐变 DP    
+
+    config ENABLE_LIGHT_CTRL_PIN
+        bool
+        default y
+        prompt "light ctrl pin enable"
+        help
+        控制管脚使能
+
+    if ENABLE_LIGHT_CTRL_PIN
+        config LIGHT_CTRL_PIN
+            int
+            range 0 30
+            default 9
+            prompt "light power switch ctrl pin"
+            help 
+            控制管脚引脚选择
+        config LIGHT_CTRL_PIN_LEVEL
+            int
+            range 0 1
+            default 0
+            prompt "light power switch ctrl pin level"
+            help
+            控制管脚引脚有效电平
+    endif
+
+    config LIGHT_MODE_DP
+        int
+        prompt "device mode dpid"
+        range 0 999
+        default 21
+        help
+        模式DP
+
+    config ENABLE_LIGHT_POR_DND
+        bool
+        prompt "do not disturb when power on reset"
+        default n
+        help
+        上电勿扰功能, 如果不使能该功能, 设备上电时则强制打开灯光
+
+    config LIGHT_POR_DND_DP
+        int
+        prompt "device power on do not disturb dp"
+        range 0 999
+        depends on ENABLE_LIGHT_POR_DND
+        default 34
+        help
+        上电勿扰功能 dp
+
+    config ENABLE_LIGHT_DYNAMICALLY_CFG_STARTUP_SHOW
+        bool
+        prompt "dynamically set device startup-show dp"
+        default n
+        help
+        动态设置启动状态的功能
+
+    config LIGHT_DYNAMICALLY_CFG_STARTUP_SHOW_DP
+        int
+        prompt "dynamically set device startup-show dp"
+        depends on ENABLE_LIGHT_DYNAMICALLY_CFG_STARTUP_SHOW
+        range 0 999
+        default 33
+        help
+        动态设置启动状态的 dp
+
+    config ENABLE_LIGHT_BUZZER
+        bool
+        prompt "light buzzer enable"
+        default n
+        help
+        蜂鸣器功能
+
+    if (ENABLE_LIGHT_BUZZER)
+
+        config LIGHT_BUZZER_PIN
+            int 
+            prompt "light buzzer pin"
+            range 0 30
+            default 15
+            help
+            蜂鸣器引脚
+
+        config LIGHT_BUZZER_PWM_FREQURNCY
+            int 
+            prompt "light buzzer pwm frequence"
+            range 100 20000
+            default 1000
+            help
+            蜂鸣器频率
+
+    endif
+
+
+    config ENABLE_LIGHT_NET_INDICATE
+        bool
+        prompt "light network state indicate enable"
+        default y
+        help
+        配网指示
+
+    if ENABLE_LIGHT_NET_INDICATE
+        config LIGHT_NET_INDICATE_MODE
+            int
+            range 0 1
+            default 1
+            prompt "Network reminder mode 0: FLASH 1:BREATH"
+            help
+            配网指示模式 0: 闪烁 1: 呼吸
+
+        config LIGHT_NET_INDICATE_FREQ_MODE
+            int
+            range 0 1
+            default 1
+            prompt "Network reminder frequence 0: FAST 1:SLOW"
+            help
+            配网指示频率 0: 快 1: 慢
+
+        config LIGHT_CONN_NET_REMIND_MAX_TIME
+            int
+            range 606 9999
+            default 606
+            prompt "Distribution network reminder max time, unit:s"   
+            help
+            over value,distribution network reminder forever
+
+        config LIGHT_CONN_NET_REMIND_TIME
+            int
+            range 18 606
+            default 180
+            prompt "Distribution network reminder time, unit:s"     
+
+        config LIGHT_NET_INDICATE_COLOR
+            int 
+            range 0 4
+            default 2
+            prompt "Distribution network reminder color"    
+            help
+            0:white  1:warm  2:red  3:green  4:blue
+            
+        config LIGHT_NET_INDICATE_BRIGHT
+            int 
+            range 10 100
+            default 50
+            prompt "Distribution network reminder bright"
+
+        config LIGHT_NET_INDICATE_TEMPER
+            int 
+            range 10 100
+            default 100
+            prompt "Distribution network reminder temperature"
+        config LIGHT_NET_INDICATE_STOP_SHOW
+            int
+            range 0 1
+            default 0
+            prompt "Distribution network reminder stop show color"
+            help
+            0:indicate color or white   1: default color
+    endif
+
+    config ENABLE_LIGHT_NET_ACTIVE_RECORD
+        bool
+        prompt "light active state record enable"
+        default y
+        help
+        设备激活状态记录功能
+
+################### 全彩 OTA 时保持灯光 ####################
+    config ENABLE_DIMMER_OTA_KEEP
+        bool
+        prompt "dimmer keep light on when ota enable"
+        default y
+        depends on LIGHT_PRRODUCT_DIMMER
+        help
+        全彩设备固件升级时保持亮灯
+    config ENABLE_PIXEL_OTA_KEEP
+        bool
+        prompt "PIXEL keep light on when ota enable"
+        default y
+        depends on LIGHT_PRRODUCT_PIXELS
+        help
+        幻彩设备固件升级时保持亮灯
+    config  LIGHT_OTA_KEEP_SAVE_ADDR     
+        hex
+        default 0x1EA000
+        prompt "ota keep data save flash address"
+        depends on ENABLE_DIMMER_OTA_KEEP || ENABLE_PIXEL_OTA_KEEP
+        help
+        设备OTA保持数据保存在flash中的地址 
+################### 按键配置 ####################	
+	rsource "./BUTTONconfig"   
+
+################### 红外配置 ####################	
+	rsource "./IRconfig"   
+
+################### 蓝牙配置 ####################    
+    rsource "./BLEconfig"
+################### FFC遥控器配置 ####################    
+    rsource "./FFCconfig"
+################### 分段调光配置 ####################    
+    rsource "./SEGMENTconfig"
+
+endmenu

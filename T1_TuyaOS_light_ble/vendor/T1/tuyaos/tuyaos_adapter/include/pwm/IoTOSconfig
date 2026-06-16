@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_PWM
+    bool "ENABLE_PWM: support pwm"
+    default n
+

@@ -1,0 +1,33 @@
+Debug/t1/t2/t3/../tuyaos/tuyaos_adapter/src/system//tkl_network.o: \
+ ../tuyaos/tuyaos_adapter/src/system//tkl_network.c \
+ ../tuyaos/tuyaos_adapter/include/network/include/tkl_network.h \
+ ../tuyaos/tuyaos_adapter/include/utilities/include/tuya_cloud_types.h \
+ ../../../include/base/include/tuya_iot_config.h \
+ ../../../include/base/include/tuya_error_code.h \
+ ../tuyaos/tuyaos_adapter/include/system/include/tkl_system.h \
+ ../../../include/components/tal_lwip/include/lwip/err.h \
+ ../../../include/components/tal_lwip/include/lwip/opt.h \
+ ../../../include/components/tal_lwip/include/lwip/lwipopts.h \
+ ../../../include/components/tal_lwip/include/lwip/init.h \
+ ../../../include/components/tal_lwip/include/lwip/debug.h \
+ ../../../include/components/tal_lwip/include/lwip/arch.h \
+ ../../../include/components/tal_lwip/include/lwip/arch/cc.h \
+ ../../../include/components/tal_lwip/include/lwip/arch/cpu.h \
+ ../../../include/components/tal_lwip/include/lwip/sockets.h \
+ ../../../include/components/tal_lwip/include/lwip/ip_addr.h \
+ ../../../include/components/tal_lwip/include/lwip/def.h \
+ ../../../include/components/tal_lwip/include/lwip/ip4_addr.h \
+ ../../../include/components/tal_lwip/include/lwip/ip6_addr.h \
+ ../../../include/components/tal_lwip/include/lwip/def.h \
+ ../../../include/components/tal_lwip/include/lwip/netif.h \
+ ../../../include/components/tal_lwip/include/lwip/pbuf.h \
+ ../../../include/components/tal_lwip/include/lwip/stats.h \
+ ../../../include/components/tal_lwip/include/lwip/mem.h \
+ ../../../include/components/tal_lwip/include/lwip/memp.h \
+ ../../../include/components/tal_lwip/include/lwip/priv/memp_std.h \
+ ../../../include/components/tal_lwip/include/lwip/priv/memp_priv.h \
+ ../../../include/components/tal_lwip/include/lwip/priv/mem_priv.h \
+ ../../../include/components/tal_lwip/include/lwip/inet.h \
+ ../../../include/components/tal_lwip/include/lwip/errno.h \
+ ../../../include/components/tal_lwip/include/lwip/dns.h \
+ ../../../include/components/tal_lwip/include/lwip/netdb.h

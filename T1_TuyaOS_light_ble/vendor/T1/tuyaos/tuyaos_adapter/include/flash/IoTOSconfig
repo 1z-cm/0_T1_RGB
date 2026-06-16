@@ -1,0 +1,12 @@
+# Ktuyaconf
+
+menuconfig ENABLE_FLASH
+    bool "ENABLE_FLASH: support flash"
+	default n
+
+if (ENABLE_FLASH)
+    config TUYA_FLASH_TYPE_MAX_PARTITION_NUM
+        int "TUYA_FLASH_TYPE_MAX_PARTITION_NUM: max partition number in one flash type"
+        range 1 10
+        default 10
+endif

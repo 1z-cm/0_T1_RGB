@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_STORAGE
+    bool "ENABLE_STORAGE: support storage"
+    default n
+

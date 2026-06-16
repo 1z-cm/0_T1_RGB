@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_ZIGBEE
+    bool "ENABLE_ZIGBEE: support Zigbee"
+    default n
+

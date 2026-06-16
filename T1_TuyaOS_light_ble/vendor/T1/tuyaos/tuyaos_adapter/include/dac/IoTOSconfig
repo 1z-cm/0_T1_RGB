@@ -1,0 +1,4 @@
+# Ktuyaconf
+config ENABLE_DAC
+    bool "ENABLE_DAC: support dac"
+	default n	

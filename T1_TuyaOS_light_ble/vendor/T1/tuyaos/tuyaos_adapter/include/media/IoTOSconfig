@@ -1,0 +1,5 @@
+# Ktuyaconf
+
+config ENABLE_MEDIA
+	bool "ENABLE_MEDIA: support multi-media"
+	default n 

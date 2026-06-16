@@ -1,0 +1,448 @@
+config ENABLE_LIGHT_BUTTON
+	bool
+	prompt "button function enable"
+	default y
+	help
+	按键功能
+
+if (ENABLE_LIGHT_BUTTON)
+
+menu "button config settings"
+
+	config LIGHT_BUTTON_NAME
+		string
+		default "light_button"
+		prompt "light button name"
+		help
+		light button name 
+
+	config LIGHT_BUTTON_WORK_MODE
+		int 
+		prompt "button work mode 0:scan 1:irq"
+		range 0 1
+		default 0
+		help
+		0-扫描模式   1-中断模式
+
+	config LIGHT_BUTTON_NUM_MAX
+		int 
+		prompt "button number settings"
+		range 4 4 if ENABLE_TY_LOAD_OEM_PAR
+		range 1 4
+		default 4 if ENABLE_TY_LOAD_OEM_PAR
+		default 1  
+		help
+		按键数量
+
+	if (LIGHT_BUTTON_NUM_MAX = 1)
+		config ENABLE_LIGHT_BUTTON_1
+			int "button 1 enable"
+			range 1 1
+			default 1
+			help
+			按键1
+	endif
+
+	if (LIGHT_BUTTON_NUM_MAX = 2)
+		config ENABLE_LIGHT_BUTTON_1
+			int "button 1 enable"
+			range 1 1
+			default 1
+			help
+			按键1
+
+		config ENABLE_LIGHT_BUTTON_2
+			int "button 2 enable"
+			range 1 1
+			default 1
+			help
+			按键2
+	endif
+
+	if (LIGHT_BUTTON_NUM_MAX = 3)
+		config ENABLE_LIGHT_BUTTON_1
+			int "button 1 enable"
+			range 1 1
+			default 1
+			help
+			按键1
+
+		config ENABLE_LIGHT_BUTTON_2
+			int "button 2 enable"
+			range 1 1
+			default 1
+			help
+			按键2
+
+		config ENABLE_LIGHT_BUTTON_3
+			int "button 3 enable"
+			range 1 1
+			default 1
+			help
+			按键3			
+	endif
+
+	if (LIGHT_BUTTON_NUM_MAX = 4)
+		config ENABLE_LIGHT_BUTTON_1
+			int "button 1 enable"
+			range 1 1
+			default 1
+			help
+			按键1
+
+		config ENABLE_LIGHT_BUTTON_2
+			int "button 2 enable"
+			range 1 1
+			default 1
+			help
+			按键2
+
+		config ENABLE_LIGHT_BUTTON_3
+			int "button 3 enable"
+			range 1 1
+			default 1
+			help
+			按键3
+
+		config ENABLE_LIGHT_BUTTON_4
+			int "button 4 enable"
+			range 1 1
+			default 1
+			help
+			按键4					
+	endif			
+
+	################### button 1 2 3 4 param ####################
+	if (ENABLE_LIGHT_BUTTON_1 = 1)
+		menu  "button 1 config par menu"
+
+		config LIGHT_BUTTON_1
+			string "the button name"
+			default "button1"
+			help
+			按键的设备名字
+
+		config LIGHT_BUTTON_1_LONG_PRESS_TIME
+			int "button 1 long press time"
+			range 800 10000
+			default 800
+			help
+			按键1长按开始到触发的时间(ms)
+
+		config LIGHT_BUTTON_1_HOLD_PRESS_TIME
+			int "button 1 hold press time"
+			range 200 3000
+			default 500
+			help
+			按键1长按触发之后每隔n(ms)执行一次
+
+		config LIGHT_BUTTON_1_DEBOUNCE_TIME
+			int "button 1 debouncing time"
+			range 50 150
+			default 50
+			help
+			按键1消除硬件抖动时间(ms)
+
+		config LIGHT_BUTTON_1_REPEAT_CLICK_CNT
+			int "button 1 repeat click cnt"
+			range 3 16
+			default 3
+			help
+			按键1连击有效次数,达到连击次数后执行对应功能
+
+		config LIGHT_BUTTON_1_REPEAT_CLICK_TIME
+			int "button 1 repeat click interal time"
+			range 500 2000
+			default 500
+			help
+			按键1连击有效间隔时间(ms),连击中间停顿的有效时间,超过时间重新记录连击次数
+
+		config LIGHT_BUTTON_1_PIN
+			int "button 1 pin"
+			range 1 999
+			default 6
+			help
+			按键1 gpio引脚
+
+		config LIGHT_BUTTON_1_LEVEL
+			int "button 1 active level"
+			range 0 1
+			default 1
+			help
+			按键1 gpio引脚有效触发电平
+
+		config LIGHT_BUTTON_1_SINGLE_CLICK
+			int "button 1 single click function"
+			range 0 12
+			default 1
+			help
+			短按执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关; 4.本地场景顺序切换; 5.开灯+本地场景顺序切换; 6.本地音乐顺序切换; 7.开灯+本地音乐顺序切换; 8.步进亮度调节; 9.步进H值调节
+
+		config LIGHT_BUTTON_1_DOUBLE_CLICK
+			int "button 1 double click function"
+			range 0 7
+			default 0
+			help
+			双击执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关; 4.本地场景顺序切换; 5.开灯+本地场景顺序切换; 6.本地音乐顺序切换; 7.开灯+本地音乐顺序切换;
+
+		config LIGHT_BUTTON_1_LONG_PRESS
+			int "button 1 long press function"
+			range 0 14
+			default 14
+			help
+			长按执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关;8.步进亮度调节; 9.步进H值调节; 10.无极亮度调节; 11.无极H值调节; 14.配网重置
+
+		endmenu
+	endif
+
+
+	if (ENABLE_LIGHT_BUTTON_2 = 1)
+		menu  "button 2 config par menu"
+
+		config LIGHT_BUTTON_2
+			string "the button name"
+			default "button2"
+			help
+			按键的设备名字
+
+		config LIGHT_BUTTON_2_LONG_PRESS_TIME
+			int "button 2 long press time"
+			range 800 10000
+			default 800
+			help
+			按键2长按开始到触发的时间(ms)
+
+		config LIGHT_BUTTON_2_HOLD_PRESS_TIME
+			int "button 2 hold press time"
+			range 200 3000
+			default 500
+			help
+			按键2长按触发之后每隔n(ms)执行一次
+
+		config LIGHT_BUTTON_2_DEBOUNCE_TIME
+			int "button 2 debouncing time"
+			range 50 150
+			default 50
+			help
+			按键2消除硬件抖动时间(ms)
+
+		config LIGHT_BUTTON_2_REPEAT_CLICK_CNT
+			int "button 2 repeat click cnt"
+			range 3 16
+			default 3
+			help
+			按键2连击有效次数,达到连击次数后执行对应功能
+
+		config LIGHT_BUTTON_2_REPEAT_CLICK_TIME
+			int "button 2 repeat click interal time"
+			range 500 2000
+			default 500
+			help
+			按键2连击有效间隔时间(ms),连击中间停顿的有效时间,超过时间重新记录连击次数
+
+		config LIGHT_BUTTON_2_PIN
+			int "button 2 pin"
+			range 1 999
+			default 6
+			help
+			按键2 gpio引脚
+
+		config LIGHT_BUTTON_2_LEVEL
+			int "button 2 active level"
+			range 0 1
+			default 1
+			help
+			按键2 gpio引脚有效触发电平
+		config LIGHT_BUTTON_2_SINGLE_CLICK
+			int "button 2 single click function"
+			range 0 12
+			default 1
+			help
+			短按执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关; 4.本地场景顺序切换; 5.开灯+本地场景顺序切换; 6.本地音乐顺序切换; 7.开灯+本地音乐顺序切换; 8.步进亮度调节; 9.步进H值调节
+
+		config LIGHT_BUTTON_2_DOUBLE_CLICK
+			int "button 2 double click function"
+			range 0 7
+			default 0
+			help
+			双击执行功能：0.无功能；1.一键总开关；2.开；3.关；4.本地音乐顺序切换；5.本地场景顺序切换；6.开灯+本地音乐顺序切换；7.开灯+本地场景顺序切换
+
+		config LIGHT_BUTTON_2_LONG_PRESS
+			int "button 2 long press function"
+			range 0 12
+			default 10
+			help
+			长按执行功能：0.无功能；1.一键总开关；2.开；3.关；8.步进亮度调节；9.步进H值调节；10.无极亮度调节；11.无极H值调节；12.配网重置
+		
+		endmenu
+	endif
+
+
+	if (ENABLE_LIGHT_BUTTON_3 = 1)
+		menu  "button 3 config par menu"
+
+		config LIGHT_BUTTON_3
+			string "the button name"
+			default "button3"
+			help
+			按键的设备名字
+
+		config LIGHT_BUTTON_3_LONG_PRESS_TIME
+			int "button 3 long press time"
+			range 800 10000
+			default 800
+			help
+			按键3长按开始到触发的时间(ms)
+
+		config LIGHT_BUTTON_3_HOLD_PRESS_TIME
+			int "button 3 hold press time"
+			range 200 3000
+			default 500
+			help
+			按键3长按触发之后每隔n(ms)执行一次
+
+		config LIGHT_BUTTON_3_DEBOUNCE_TIME
+			int "button 3 debouncing time"
+			range 50 150
+			default 50
+			help
+			按键3消除硬件抖动时间(ms)
+
+		config LIGHT_BUTTON_3_REPEAT_CLICK_CNT
+			int "button 3 repeat click cnt"
+			range 3 16
+			default 3
+			help
+			按键3连击有效次数,达到连击次数后执行对应功能
+
+		config LIGHT_BUTTON_3_REPEAT_CLICK_TIME
+			int "button 3 repeat click interal time"
+			range 500 2000
+			default 500
+			help
+			按键3连击有效间隔时间(ms),连击中间停顿的有效时间,超过时间重新记录连击次数
+
+		config LIGHT_BUTTON_3_PIN
+			int "button 3 pin"
+			range 1 999
+			default 8
+			help
+			按键3 gpio引脚
+
+		config LIGHT_BUTTON_3_LEVEL
+			int "button 3 active level"
+			range 0 1
+			default 1
+			help
+			按键3 gpio引脚有效触发电平
+
+		config LIGHT_BUTTON_3_SINGLE_CLICK
+			int "button 3 single click function"
+			range 0 12
+			default 1
+			help
+			短按执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关; 4.本地场景顺序切换; 5.开灯+本地场景顺序切换; 6.本地音乐顺序切换; 7.开灯+本地音乐顺序切换; 8.步进亮度调节; 9.步进H值调节
+
+		config LIGHT_BUTTON_3_DOUBLE_CLICK
+			int "button 3 double click function"
+			range 0 7
+			default 0
+			help
+			双击执行功能：0.无功能；1.一键总开关；2.开；3.关；4.本地音乐顺序切换；5.本地场景顺序切换；6.开灯+本地音乐顺序切换；7.开灯+本地场景顺序切换
+
+		config LIGHT_BUTTON_3_LONG_PRESS
+			int "button 3 long press function"
+			range 0 12
+			default 10
+			help
+			长按执行功能：0.无功能；1.一键总开关；2.开；3.关；8.步进亮度调节；9.步进H值调节；10.无极亮度调节；11.无极H值调节；12.配网重置	
+		endmenu
+	endif
+
+
+	if (ENABLE_LIGHT_BUTTON_4 = 1)
+		menu  "button 4 config par menu"
+
+		config LIGHT_BUTTON_4
+			string "the button name"
+			default "button4"
+			help
+			按键的设备名字
+
+		config LIGHT_BUTTON_4_LONG_PRESS_TIME
+			int "button 4 long press time"
+			range 800 10000
+			default 800
+			help
+			按键4长按开始到触发的时间(ms)
+
+		config LIGHT_BUTTON_4_HOLD_PRESS_TIME
+			int "button 4 hold press time"
+			range 200 3000
+			default 500
+			help
+			按键4长按触发之后每隔n(ms)执行一次
+
+		config LIGHT_BUTTON_4_DEBOUNCE_TIME
+			int "button 4 debouncing time"
+			range 50 150
+			default 50
+			help
+			按键4消除硬件抖动时间(ms)
+
+		config LIGHT_BUTTON_4_REPEAT_CLICK_CNT
+			int "button 4 repeat click cnt"
+			range 3 16
+			default 3
+			help
+			按键4连击有效次数,达到连击次数后执行对应功能
+
+		config LIGHT_BUTTON_4_REPEAT_CLICK_TIME
+			int "button 4 repeat click interal time"
+			range 500 2000
+			default 500
+			help
+			按键4连击有效间隔时间(ms),连击中间停顿的有效时间,超过时间重新记录连击次数
+
+		config LIGHT_BUTTON_4_PIN
+			int "button 4 pin"
+			range 1 999
+			default 8
+			help
+			按键4 gpio引脚
+
+		config LIGHT_BUTTON_4_LEVEL
+			int "button 4 active level"
+			range 0 1
+			default 1
+			help
+			按键4 gpio引脚有效触发电平
+
+		config LIGHT_BUTTON_4_SINGLE_CLICK
+			int "button 4 single click function"
+			range 0 12
+			default 1
+			help
+			短按执行功能: 0.无功能; 1.一键总开关; 2.开; 3.关; 4.本地场景顺序切换; 5.开灯+本地场景顺序切换; 6.本地音乐顺序切换; 7.开灯+本地音乐顺序切换; 8.步进亮度调节; 9.步进H值调节
+
+		config LIGHT_BUTTON_4_DOUBLE_CLICK
+			int "button 4 double click function"
+			range 0 7
+			default 0
+			help
+			双击执行功能：0.无功能；1.一键总开关；2.开；3.关；4.本地音乐顺序切换；5.本地场景顺序切换；6.开灯+本地音乐顺序切换；7.开灯+本地场景顺序切换
+
+		config LIGHT_BUTTON_4_LONG_PRESS
+			int "button 4 long press function"
+			range 0 12
+			default 10
+			help
+			长按执行功能：0.无功能；1.一键总开关；2.开；3.关；8.步进亮度调节；9.步进H值调节；10.无极亮度调节；11.无极H值调节；12.配网重置
+			
+		endmenu
+	endif
+
+	################ button 1 2 3 4 param end ####################
+
+endmenu	
+endif

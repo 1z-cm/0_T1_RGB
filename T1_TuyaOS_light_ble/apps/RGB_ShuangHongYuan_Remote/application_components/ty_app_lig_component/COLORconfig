@@ -1,0 +1,222 @@
+menu "light device color par settings"
+
+	config ENABLE_LIGHT_RED_BIT
+		bool 
+		default y
+		prompt "light red bit enable"
+		help
+		n:红光分量不使能, y:红光分量使能
+
+	config ENABLE_LIGHT_GREEN_BIT
+		bool 
+		default y
+		prompt "light green bit enable"
+		help
+		n:绿光分量不使能, y:绿光分量使能
+
+	config ENABLE_LIGHT_BLUE_BIT
+		bool 
+		default y
+		prompt "light blue bit enable"
+		help
+		n:蓝光分量不使能, y:蓝光分量使能
+
+	config ENABLE_LIGHT_COLD_BIT
+		bool 
+		default n
+		prompt "light cold bit enable"
+		help
+		n:冷光分量不使能, y:冷光分量使能 
+
+	config ENABLE_LIGHT_WARM_BIT
+		bool 
+		default n
+		prompt "light warm bit enable"
+		help
+		n:暖光分量不使能, y:暖光分量使能
+
+	config LIGHT_COLOR_RESOLUTION
+		int 
+		range 255 1000
+		default 1000
+		prompt "color resolution"
+		help
+		颜色分辨率
+
+	config ENABLE_COLOR_TEMPER_MIX
+		bool 
+		default n
+		prompt "mixing color temper enable"
+		help
+		是否开启混暖光
+
+	config ENABLE_LIGHT_COLOR_POWER
+		bool
+		default n
+		prompt "color mixing power limit enable"
+		help
+		彩光混光功率限制使能  1:使能   0:不使能
+
+	config LIGHT_COLOR_POWER_MAX
+		int 
+		range 100 200
+		default 100
+		depends on ENABLE_LIGHT_COLOR_POWER
+		prompt "color power limit percentage"
+		help
+		彩光混光功率限制百分比(%)
+
+	config LIGHT_COLOR_BRIGHT_MAX
+		int 
+		range 10 100
+		default 100
+		prompt "hardware color maximum brightness uint:%"
+		help
+		彩光亮度最大百分比(%)
+
+	config LIGHT_COLOR_BRIGHT_MIN
+		int
+		range 10 100
+		default 10
+		prompt "hardware color minimum brightness uint:%"
+		help
+		彩光亮度最小百分比(%)
+
+	config LIGHT_WHITE_POWER_MAX
+		int 
+		range 100 200
+		default 100
+		prompt "white light mixing power limit percentage"
+		help
+		白光(冷暖)混光功率限制百分比(%)
+
+	config LIGHT_WHITE_BRIGHT_MAX
+		int 
+		range 1 100
+		default 100
+		prompt "hardware white maximum bright unit:%"
+		help
+		白光亮度最大百分比(%)
+
+	config LIGHT_WHITE_BRIGHT_MIN
+		int
+		range 1 100
+		default 10
+		prompt "hardware white minimum bright unit:%"
+		help
+		白光亮度最小百分比(%)
+
+	config LIGHT_WHITE_TEMPER_MAX
+		int 
+		range 0 100
+		default 100
+		prompt "hardware white maximum temper unit:%"
+		help
+		白光色温最大百分比(%)
+
+	config LIGHT_WHITE_TEMPER_MIN
+		int
+		range 0 100
+		default 0
+		prompt "hardware white minimum temper unit:%"
+		help
+		白光色温最小百分比(%)
+
+	config LIGHT_DEFAULT_COLOR
+		int
+		range 0 5
+		default 0
+		prompt "default color 0:cold 1:white 2:red 3:green 4:blue 5:rgb"
+		help
+		常亮默认颜色  0:冷 1:白光(冷暖可调) 2:红色 3:绿色 4:蓝色 5:彩色
+
+	config LIGHT_DEFAULT_BRIGHT
+		int
+		range 10 100
+		default 100
+		prompt "default brightness"
+		help
+		常亮默认亮度百分比
+
+	config LIGHT_DEFAULT_TEMPER
+		int
+		range 0 100
+		default 100
+		prompt "default temperature"
+		help
+		常亮默认色温百分比
+	config LIGHT_SHADE_TIMER_PERIOD
+		int
+		range 4 20
+		default 4
+		prompt "default light shade time period"
+		help
+		默认单位渐变时间间隔 ms
+
+	config ENABLE_LIGHT_COLOR_GAMMA
+		bool
+		default y
+		prompt "light color gamma correction enable"
+		help
+		gamma校正功能  1:使能  0:不使能
+
+	if(ENABLE_LIGHT_COLOR_GAMMA)
+
+		config ENABLE_SAVE_GAMMA_PAR
+			bool
+			prompt "gamma parameters stored in flash"  
+			default y
+			help
+			是否将gamma数据存在flash中, 启动时从flash中读取
+
+		config LIGHT_DEF_GAMMA_VAL_RED
+			int
+			range 0 100
+			default 80
+			prompt "default red light gamma parameters"  
+			help
+			默认红光gamma参数
+
+		config LIGHT_DEF_GAMMA_VAL_GREEN
+			int
+			range 0 100
+			default 60
+			prompt "default green light gamma parameters"  
+			help
+			默认绿光gamma参数
+
+		config LIGHT_DEF_GAMMA_VAL_BLUE
+			int
+			range 0 100
+			default 60
+			prompt "default blue light gamma parameters"  
+			help
+			默认蓝光gamma参数
+
+		config LIGHT_DEF_WHT_BAL_RED
+			int
+			range 0 100
+			default 100
+			prompt "default red light white balance parameters"
+			help
+			默认红光白平衡参数
+
+		config LIGHT_DEF_WHT_BAL_GREEN
+			int
+			range 0 100
+			default 70
+			prompt "default green light white balance parameters"
+			help
+			默认绿光白平衡参数
+
+		config LIGHT_DEF_WHT_BAL_BLUE
+			int
+			range 0 100
+			default 75
+			prompt "default blue light white balance parameters"	
+			help
+			默认蓝光白平衡参数
+	endif	
+endmenu
+
+

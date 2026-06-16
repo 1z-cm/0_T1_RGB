@@ -1,0 +1,29 @@
+config ENABLE_LIGHT_FFC_REMOTE
+	bool
+	prompt "ffc function enable"
+	default n
+	help
+	FFC功能
+
+if (ENABLE_LIGHT_FFC_REMOTE)
+
+menu "ffc config settings"
+
+    config LIGHT_FFC_DP
+        int
+        prompt "ffc onoff dpid"
+        range 0 999
+        default 41
+        help
+        ffc控器开关
+
+    config LIGHT_FFC_BIND_TIMEOUT
+        int
+        prompt "ffc bind timeout(s)"
+        range 0 600
+        default 60
+        help
+        ffc绑定超时时间
+
+endmenu	
+endif

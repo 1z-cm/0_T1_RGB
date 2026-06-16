@@ -1,0 +1,518 @@
+if LIGHT_PRRODUCT_PIXELS
+	menu "light multi pixel driver settings"	
+
+	config PIXEL_TOTAL_NUM
+		int
+		range 1 400
+		prompt "led pixels num"
+		default 200 
+
+	config PIXELS_CHIP
+		int
+		range 0 8
+		default 0 
+		prompt "driver chip info 0:WS2812 1:WS2812B 2:SM16703P 3:WS2814 4:SM16704PK 5:SM16714P 6:CC16703 7:YX1903B 8:SK6812"
+		help
+		0:WS2812
+		1:WS2812B
+		2:SM16703P
+		3:WS2814
+		4:SM16704PK
+		5:SM16714P
+		6:CC16703
+		7:YX1903B
+		8:SK6812
+
+	config PIXELS_RGB_LINE_SEQUENCE
+		int
+		range 0 5
+		default 2
+		prompt "Driver chip line sequence 0:RGB 1:RBG 2:GRB 3:GBR 4:BRG 5:BGR"
+		help
+		  0:RGB 1:RBG 2:GRB 3:GBR 4:BRG 5:BGR
+		  
+	config PIXELS_CHIP_SPI_NUM
+		int 
+		range 0 5
+		default 0
+		prompt "pixels chip driver spi number"
+
+	config ENABLE_PIXELS_WHITE_PWM
+		bool
+		default n
+		prompt "RGBCW mode white and tamper use pwm chip driver"
+    if ENABLE_PIXELS_WHITE_PWM
+		config PIXELS_COLD_PWM_CH_ID
+			int 
+			range 0 255
+			default 2
+			prompt "cold/bright pwm channel id, 255:disable the channel"
+			help
+			驱动冷白光的 PWM 通道 ID
+
+		config PIXELS_WARM_PWM_CH_ID
+			int 
+			range 0 255
+			default 1
+			prompt "warm/cct pwm channel id, 255:disable the channel"
+			help
+			驱动的暖白光的 PWM 通道 ID	
+
+		config PIXELS_PWM_FREQ
+			int 
+			range 300 20000
+			default 1000
+			prompt "pixels driver pwm frequence"
+			help
+			PWM 驱动频率
+
+		config PIXELS_PWM_ACTIVE_LEVEL
+			int
+			range 0 1
+			default 1
+			prompt "pixels driver pwm active level"
+			help 
+			PWM 有效电平
+	endif
+	endmenu
+endif
+
+if LIGHT_PRRODUCT_DIMMER
+	menu "light dimmer driver settings"	
+
+	config DIMMER_CHIP
+	    int
+		range 0 10
+		default 0
+		prompt "dimmer driver chip info 0:PWM 1:SM16726B 2:SM2135E 3:SM2135EH 4:SM2135EJ 5:SM1658CJ 6:SM5758D 7:SM2235EGH 8:SM2335EGH 9:KP18058ESPA 10:KP18059ESPA"
+		help
+		驱动类型
+		0:PWM
+		1:SM16726B 
+		2:SM2135E 
+		3:SM2135EH
+		4:SM2135EJ 
+		5:SM1658CJ 
+		6:SM5758D 
+		7:SM2235EGH 
+		8:SM2335EGH 
+		9:KP18058ESPA 
+		10:KP18059ESPA
+
+	if DIMMER_CHIP = 0 || ENABLE_TY_LOAD_OEM_PAR
+		config DIMMER_PWM_TYPE
+			int 
+			range 0 2
+			default 0
+			prompt "pwm driver type 0:cw 1:cct 2: cw non-complementary"
+			help
+			PWM驱动类型
+			0:CW 
+			1:CCT 
+			2:CW 不使用pwm互补接口
+
+		config DIMMER_PWM_FREQ
+			int 
+			range 300 20000
+			default 1000
+			prompt "dimmer driver pwm frequence"
+			help
+			PWM 驱动频率
+
+		config DIMMER_PWM_ACCURACY
+			int 
+			range 1000 10000
+			default 10000
+			prompt "dimmer driver pwm accuracy"
+			help
+			PWM 驱动精度
+
+		config DIMMER_PWM_CW_MUTEX
+			bool 
+			default y
+			prompt "dimmer driver cw mutex"
+			help
+			PWM CW波形互斥(开启前确认平台是否支持PWM互斥功能)
+
+		config DIMMER_PWM_ACTIVE_LEVEL
+			int
+			range 0 1
+			default 1
+			prompt "dimmer driver pwm active level"
+			help 
+			PWM 有效电平
+
+		config DIMMER_RED_PWM_PIN
+			int 
+			range 0 255
+			default 26
+			prompt "red pwm pin, 255:disable the channel"
+			help
+			驱动红光的 PWM 引脚
+			
+		config DIMMER_GREEN_PWM_PIN
+			int 
+			range 0 255
+			default 24
+			prompt "green pwm pin, 255:disable the channel"
+			help
+			驱动绿光的 PWM 引脚
+
+		config DIMMER_BLUE_PWM_PIN
+			int 
+			range 0 255
+			default 6
+			prompt "blue pwm pin, 255:disable the channel"
+			help
+			驱动蓝光的 PWM 引脚
+		
+		config DIMMER_COLD_PWM_PIN
+			int 
+			range 0 255
+			default 8
+			prompt "cold/bright pwm pin, 255:disable the channel"
+			help
+			驱动冷白光的 PWM 引脚
+
+		config DIMMER_WARM_PWM_PIN
+			int 
+			range 0 255
+			default 7
+			prompt "warm/cct pwm pin, 255:disable the channel"
+			help
+			驱动的暖白光的 PWM 引脚
+	endif
+
+	if DIMMER_CHIP > 1 && DIMMER_CHIP < 11 || ENABLE_TY_LOAD_OEM_PAR
+		config DIMMER_IIC_SCL
+			int 
+			range 0 30
+			default 26
+			prompt "dimmer driver iic scl pin"
+			help
+			iic驱动 时钟信号引脚
+
+		config DIMMER_IIC_SDA
+			int 
+			range 0 30
+			default 6
+			prompt "dimmer driver iic sda pin"
+			help
+			iic驱动 数据信号引脚
+
+
+		config DIMMER_RED_OUTPUT_CH_ID
+			int 
+			range 0 255
+			default 2
+			prompt "red output channel id, rang: 0~2 254:disable the channel"
+			help
+			iic驱动 红光输出通道
+
+		config DIMMER_GREEN_OUTPUT_CH_ID
+			int 
+			range 0 255
+			default 1
+			prompt "green output channel id, rang: 0~2 254:disable the channel"
+			help
+			iic驱动 绿光输出通道
+
+		config DIMMER_BLUE_OUTPUT_CH_ID
+			int 
+			range 0 255
+			default 0
+			prompt "blue output channel id, rang: 0~2 254:disable the channel"
+			help
+			iic驱动 蓝光输出通道		
+
+		config DIMMER_COLD_OUTPUT_CH_ID
+			int 
+			range 0 255
+			default 4
+			prompt "cold output channel id, rang: 3~4 254:disable the channel"
+			help
+			iic驱动 冷白光输出通道	
+
+		config DIMMER_WARM_OUTPUT_CH_ID
+			int 
+			range 0 255
+			default 3
+			prompt "warm output channel id, rang: 3~4 254:disable the channel"
+			help
+			iic驱动 暖白光输出通道
+	endif
+
+	if DIMMER_CHIP = 2 || ENABLE_TY_LOAD_OEM_PAR
+		config SM2135E_COLOR_CURRENT_MAX
+			int 
+			range 0 7
+			default 2
+			prompt "dimmer driver SM2135 color current maximum"
+			help
+			SM2135E 彩光输出最大电流(mA) 0:10(mA) 1:15(mA) 2:20(mA) 3:25(mA) 4:30(mA) 5:35(mA) 6:40(mA) 7:45(mA) 
+
+		config SM2135E_WHITE_CURRENT_MAX
+			int 
+			range 0 15
+			default 30
+			prompt "dimmer driver SM2135 white current maximum"
+			help
+			SM2135E 白光输出最大电流(mA) 0:10(mA) 1:15(mA)2:20(mA) 3:25(mA) 4:30(mA) 5:35(mA) 6:40(mA) 7:45(mA) 
+			8:50(mA) 9:55(mA) 10:60(mA) 11:64(mA) 12:68(mA) 13:72(mA) 14:76(mA) 15:80(mA)
+	endif
+
+	if DIMMER_CHIP = 3 || ENABLE_TY_LOAD_OEM_PAR
+		config SM2135EH_COLOR_CURRENT_MAX
+			int 
+			range 0 7
+			default 2
+			prompt "dimmer driver SM2135EH color current maximum"
+			help
+			SM2135EH 彩光输出最大电流(mA) 0:9(mA) 1:14(mA) 2:19(mA) 3:24(mA) 4:29(mA) 5:34(mA) 6:39(mA) 7:44(mA) 
+
+		config SM2135EH_WHITE_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "dimmer driver SM2135EH white current maximum"
+			help
+			SM2135EH 白光输出最大电流(mA) 0:0(mA) 1:5(mA)2:10(mA) 3:15(mA) 4:20(mA) 5:25(mA) 6:30(mA) 7:35(mA) 
+			8:40(mA) 9:45(mA) 10:50(mA) 11:55(mA) 12:59(mA) 13:63(mA) 14:67(mA) 15:72(mA)
+	endif
+
+	if DIMMER_CHIP = 4 || ENABLE_TY_LOAD_OEM_PAR
+		config SM2135EJ_COLOR_CURRENT_MAX
+			int 
+			range 0 7
+			default 2
+			prompt "light driver SM2135EJ color current maximum"
+			help
+			SM2135EH 彩光输出最大电流(mA) 0:14.3(mA) 1:21.4(mA) 2:28.5(mA) 3:35.6(mA) 4:42.7(mA) 5:49.8(mA) 6:56.9(mA) 7:64.0(mA) 
+
+		config SM2135EJ_WHITE_CURRENT_MAX
+			int 
+			range 0 13
+			default 4
+			prompt "light driver SM2135EJ white current maximum"
+			help
+			SM2135EH 白光输出最大电流(mA) 0:0(mA) 1:7.3(mA) 2:14.3(mA) 3:21.5(mA) 4:28.6(mA) 5:35.7(mA) 6:42.8(mA) 7:50.0(mA) 
+			8:56.7(mA) 9:63.5(mA) 10:70.2(mA) 11:77.0(mA) 12:83.8(mA) 13:90.0(mA)
+	endif
+
+	if DIMMER_CHIP = 5 || ENABLE_TY_LOAD_OEM_PAR
+		config BP1658CJ_COLOR_CURRENT_MAX
+			int 
+			range 0 15
+			default 6
+			prompt "light driver BP1658CJ color current maximum"
+			help
+			BP1658CJ 白光输出最大电流(mA) 0:0(mA) 1:10(mA) 2:20(mA) 3:30(mA) 4:40(mA) 5:50(mA) 6:60(mA) 7:70(mA) 
+			8:80(mA) 9:90(mA) 10:100(mA) 11:110(mA) 12:120(mA) 13:130(mA) 14:140(mA) 15:150(mA)
+
+		config BP1658CJ_WHITE_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "light driver BP1658CJ white current maximum"
+			help
+			BP1658CJ 白光输出最大电流(mA) 0:0(mA) 1:5(mA) 2:10(mA) 3:15(mA) 4:20(mA) 5:25(mA) 6:30(mA) 7:35(mA) 
+			8:40(mA) 9:45(mA) 10:50(mA) 11:55(mA) 12:60(mA) 13:65(mA) 14:70(mA) 15:75(mA)
+	endif
+
+	if DIMMER_CHIP = 6 || ENABLE_TY_LOAD_OEM_PAR
+		config BP5758D_RED_CURRENT_MAX
+			int 
+			range 0 124
+			default 40
+			prompt "dimmer driver BP5758D red current maximum"
+			help
+			BP5758D 红光输出最大电流(mA) 0~63 对应的是 0(mA)~63(mA) 98~124 对应的是 64(mA)~90(mA)
+
+		config BP5758D_GREEN_CURRENT_MAX
+			int 
+			range 0 124
+			default 40
+			prompt "dimmer driver BP5758D green current maximum"
+			help
+			BP5758D 绿光输出最大电流(mA) 0~63 对应的是 0(mA)~63(mA) 98~124 对应的是 64(mA)~90(mA)
+
+		config BP5758D_BLUE_CURRENT_MAX
+			int 
+			range 0 124
+			default 40
+			prompt "dimmer driver BP5758D blue current maximum"
+			help
+			BP5758D 蓝光输出最大电流(mA) 0~63 对应的是 0(mA)~63(mA) 98~124 对应的是 64(mA)~90(mA)
+
+		config BP5758D_COLD_CURRENT_MAX
+			int 
+			range 0 124
+			default 30
+			prompt "dimmer driver BP5758D cold current maximum"
+			help
+			BP5758D 冷白光输出最大电流(mA) 0~63 对应的是 0(mA)~63(mA) 98~124 对应的是 64(mA)~90(mA)
+
+		config BP5758D_WARM_CURRENT_MAX
+			int 
+			range 0 124
+			default 30
+			prompt "dimmer driver BP5758D warm current maximum"
+			help
+			BP5758D 暖白光输出最大电流(mA) 0~63 对应的是 0(mA)~63(mA) 98~124 对应的是 64(mA)~90(mA)
+	endif
+
+	if DIMMER_CHIP = 7 || ENABLE_TY_LOAD_OEM_PAR
+		config SM2235EGH_COLOR_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "light driver SM2235EGH color current maximum"
+			help
+			SM2235EGH 彩光输出最大电流(mA) 0:4(mA) 1:8(mA) 2:12(mA) 3:16(mA) 4:20(mA) 5:24(mA) 6:28(mA) 7:32(mA)  
+			8:36(mA) 9:40(mA) 10:44(mA) 11:48(mA) 12:52(mA) 13:56(mA) 14:60(mA) 15:64(mA)
+
+		config SM2235EGH_WHITE_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "light driver SM2235EGH white current maximum"
+			help
+			SM2235EGH 白光输出最大电流(mA) 0:5(mA) 1:10(mA) 2:15(mA) 3:20(mA) 4:25(mA) 5:30(mA) 6:35(mA) 
+			7:40(mA) 8:45(mA) 9:50(mA) 10:55(mA) 11:60(mA) 12:65(mA) 13:70(mA) 14:75(mA) 15:80(mA)
+	endif
+
+	if DIMMER_CHIP = 8 || ENABLE_TY_LOAD_OEM_PAR
+		config SM2335EGH_COLOR_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "light driver SM2335EGH color current maximum"
+			help
+			SM2335EGH 彩光输出最大电流(mA) 0:10(mA) 1:20(mA) 2:30(mA) 3:40(mA) 4:50(mA) 5:60(mA) 6:70(mA) 
+			7:80(mA) 8:90(mA) 9:100(mA) 10:110(mA) 11:120(mA) 12:130(mA) 13:140(mA) 14:150(mA) 15:160(mA)
+
+		config SM2335EGH_WHITE_CURRENT_MAX
+			int 
+			range 0 15
+			default 4
+			prompt "light driver SM2335EGH white current maximum"
+			help
+			SM2335EGH 白光输出最大电流(mA) 0:5(mA) 1:10(mA) 2:15(mA) 3:20(mA) 4:25(mA) 5:30(mA) 6:35(mA) 
+			7:40(mA) 8:45(mA) 9:50(mA) 10:55(mA) 11:60(mA) 12:65(mA) 13:70(mA) 14:75(mA) 15:80(mA)
+	endif
+
+	if DIMMER_CHIP = 9 || DIMMER_CHIP = 10 || ENABLE_TY_LOAD_OEM_PAR
+		config ENABLE_KP1805X_LINE_VOLT_COMPENS
+			bool
+			default n
+			prompt "light driver KP1805X line voltage compensation enable" 
+			help
+			KP1805X驱动 线电压补偿开关
+		if ENABLE_KP1805X_LINE_VOLT_COMPENS || ENABLE_TY_LOAD_OEM_PAR
+			config KP1805X_LINE_VOLT_COMPENS_START
+				int
+				range 0 15
+				default 0
+				prompt "light driver KP1805X line voltage compensation start piont" 
+				help
+				KP1805X驱动 线电压补偿起点(V) 0:140(V) 1:145(V) 2:150(V) 3:155(V) 4:160(V) 5:165(V) 6:170(V) 
+				7:175(V) 8:260(V) 9:270(V) 10:280(V) 11:290(V) 12:300(V) 13:310(V) 14:320(V) 15:330(V)
+
+			config KP1805X_LINE_VOLT_COMPENS_SLOPE
+				int
+				range 0 3
+				default 0
+				prompt "light driver KP1805X line voltage compensation SLOPE" 
+				help
+				线电压补偿斜率 0:芯片Vin引脚电压每增加 15(V)/30(V),电流下降 7.5% 
+				1:芯片Vin引脚电压每增加 15(V)/30(V),电流下降 10% 
+				2:芯片Vin引脚电压每增加 15(V)/30(V),电流下降 12.5% 
+				3:芯片Vin引脚电压每增加 15(V)/30(V),电流下降 15% 
+
+			config ENABLE_KP1805X_LINE_VOLT_RC_FILTER
+				bool
+				default n
+				prompt "light driver KP1805X line voltage RC filter enable" 
+				help
+				KP1805X驱动 线电压RC滤波开关
+		endif
+
+		config KP1805X_COLOR_DIMMING_MODE
+			int
+			range 0 1
+			default 0
+			prompt "light driver KP1805X color dimming mode" 
+			help
+			KP1805X驱动 彩光(RGB)调光模式 0:模拟模式； 1:斩波模式
+			模拟模式:芯片通过设定灰度来调节灯电流幅值
+			斩波模式:芯片通过设定灰度来调节灯电流的占空比
+
+		config KP1805X_COLOR_CHOPPING_FREQ
+			int
+			range 0 3
+			default 0
+			prompt "light driver KP1805X color chopping frequence" 
+			help
+			KP1805X驱动 斩波频率(Hz) 0:2000(Hz) 1:1000(Hz) 2:500(Hz) 3:250(Hz)
+	endif
+
+
+	if DIMMER_CHIP = 9 || ENABLE_TY_LOAD_OEM_PAR
+		config KP18058ESPA_COLOR_CURRENT_MAX
+			int 
+			range 0 31
+			default 19
+			prompt "light driver KP18058ESPA color current maximum"
+			help
+			KP18058ESPA 彩光输出最大电流(mA) 0:1.5(mA) 1:3(mA) 2:4.5(mA) 3:6(mA) 4:7.5(mA) 5:9(mA) 6:10.5(mA) 
+			7:12(mA) 8:13.5(mA) 9:15(mA) 10:16.5(mA) 11:18(mA) 12:19.5(mA) 13:21(mA) 14:22.5(mA) 15:24(mA)
+			16:25.5(mA) 17:27(mA) 18:28.5(mA) 19:30(mA) 20:31.5(mA) 21:33(mA) 22:34.5(mA) 23:36(mA) 
+			24:37.5(mA) 25:39(mA) 26:40.5(mA) 27:42(mA) 28:43.5(mA) 29:45(mA) 30:46.5(mA) 31:48(mA)
+
+		config KP18058ESPA_WHITE_CURRENT_MAX
+			int 
+			range 1 31
+			default 20
+			prompt "light driver KP18058ESPA white current maximum"
+			help
+			KP18058ESPA 白光输出最大电流(mA) 1:2.5(mA) 2:5(mA) 3:7.5(mA) 4:10(mA) 5:12.5(mA) 6:15(mA) 
+			7:17.5(mA) 8:20(mA) 9:22.5(mA) 10:25(mA) 11:27.5(mA) 12:30(mA) 13:32.5(mA) 14:35(mA) 15:37.5(mA)
+			16:40(mA) 17:42.5(mA) 18:45(mA) 19:47.5(mA) 20:50(mA) 21:52.5(mA) 22:55(mA) 23:57.5(mA) 
+			24:60(mA) 25:62.5(mA) 26:65(mA) 27:67.5(mA) 28:70(mA) 29:72.5(mA) 30:75(mA) 31:77.5(mA)
+	endif
+
+	if DIMMER_CHIP = 10 || ENABLE_TY_LOAD_OEM_PAR
+		config KP18059ESPA_COLOR_CURRENT_MAX
+			int 
+			range 0 31
+			default 19
+			prompt "light driver KP18058ESPA color current maximum"
+			help
+			KP18058ESPA 彩光输出最大电流(mA) 0:5(mA) 1:10(mA) 2:15(mA) 3:20(mA) 4:25(mA) 5:30(mA) 6:35(mA) 
+			7:40(mA) 8:45(mA) 9:50(mA) 10:55(mA) 11:60(mA) 12:65(mA) 13:70(mA) 14:75(mA) 15:80(mA) 16:85(mA) 
+			17:90(mA) 18:95(mA) 19:100(mA) 20:105(mA) 21:110(mA) 22:115(mA) 23:120(mA) 24:125(mA) 25:130(mA) 
+			26:135(mA) 27:140(mA) 28:154(mA) 29:150(mA) 30:155(mA) 31:160(mA)
+
+		config KP18059ESPA_WHITE_CURRENT_MAX
+			int 
+			range 1 31
+			default 20
+			prompt "light driver KP18058ESPA white current maximum"
+			help
+			KP18058ESPA 白光输出最大电流(mA) 1:2.5(mA) 2:5(mA) 3:7.5(mA) 4:10(mA) 5:12.5(mA) 6:15(mA) 
+			7:17.5(mA) 8:20(mA) 9:22.5(mA) 10:25(mA) 11:27.5(mA) 12:30(mA) 13:32.5(mA) 14:35(mA) 15:37.5(mA)
+			16:40(mA) 17:42.5(mA) 18:45(mA) 19:47.5(mA) 20:50(mA) 21:52.5(mA) 22:55(mA) 23:57.5(mA) 
+			24:60(mA) 25:62.5(mA) 26:65(mA) 27:67.5(mA) 28:70(mA) 29:72.5(mA) 30:75(mA) 31:77.5(mA)
+	endif
+	
+	if ENABLE_COLOR_TEMPER_MIX
+		config ENABLE_4_MIX_5_TEMPER_WAY_OUTPUT
+			bool
+			default y
+			prompt "enable temper way output"
+			help
+			4混5暖光功能下, 暖光通道仍然可以输出, C/W通道输出相同值
+	endif
+
+	endmenu
+endif

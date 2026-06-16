@@ -1,0 +1,5 @@
+# Ktuyaconf
+
+config ENABLE_HCI
+    bool "ENABLE_HCI: support host-controller interface"
+    default n

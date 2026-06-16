@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_WATCHDOG
+    bool "ENABLE_WATCHDOG: support watchdog"
+    default n
+

@@ -1,0 +1,9 @@
+# Ktuyaconf
+menu "T1 Platform Config"
+
+	config SWITCH_LOG_UART_EN
+	    bool "SWITCH_LOG_UART_EN: switch uart0 as log uart"
+        default n
+endmenu
+
+

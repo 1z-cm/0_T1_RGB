@@ -1,0 +1,11 @@
+{
+    "baseSdkVersionId": 534054,
+    "sdkVersionId": 534063,
+    "sdkDescEN": "T1 Platform Bulb Product Development Package",
+    "sdkDescCN": "T1球泡灯产品开发包",
+    "sdkVersion": "1.0.1",
+    "sdkVerDescCN": "支持免开发公版的所有功能，支持功能裁剪",
+    "sdkName": "tuyaos_wf_t1_lig-tuyaos_t1_light_ty",
+    "tuyaosVersion": "3.11.25",
+    "sdkVerDescEN": "T1 Platform Bulb Product Development Package"
+}

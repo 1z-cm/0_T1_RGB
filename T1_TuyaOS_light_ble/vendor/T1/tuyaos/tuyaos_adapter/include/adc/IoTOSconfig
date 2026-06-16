@@ -1,0 +1,5 @@
+# Ktuyaconf
+
+config ENABLE_ADC
+    bool "ENABLE_ADC: support adc"
+	default n	

@@ -1,0 +1,101 @@
+menuconfig ENABLE_LIGHT_TIMER
+	bool
+	prompt "light timer function enable"
+	default y
+	help
+	灯光定时
+
+if(ENABLE_LIGHT_TIMER)
+	config ENABLE_LIGHT_TM_COUNT_DOWN
+		bool
+		prompt "countdown timer function enable"
+		default y
+		help
+		倒计时功能
+		
+	config LIGHT_TM_COUNT_DOWN_DP
+		int
+		prompt "count down timer dpid"
+		default 26
+		depends on ENABLE_LIGHT_TM_COUNT_DOWN
+
+	config ENABLE_LIGHT_TM_RHYTHM
+		bool
+		prompt "rhythm timer function enable"
+		default y
+		help
+		生物节律定时功能
+
+	config LIGHT_TM_RHYTHM_DP
+		int
+		prompt "light rhythm timer dpid"
+		range 1 999
+		default 30
+		depends on ENABLE_LIGHT_TM_RHYTHM
+		help
+		生物节律DP
+
+	config ENABLE_LIGHT_TM_SLEEP
+		bool
+		prompt "light sleep timer enable"
+		default n
+		help
+		灯光助眠
+
+	config LIGHT_TM_SLEEP_DP
+		int
+		prompt "light sleep dpid"
+		range 1 999
+		default 31
+		depends on ENABLE_LIGHT_TM_SLEEP
+		help
+		灯光助眠DP
+		
+	config ENABLE_LIGHT_TM_WAKE
+		bool
+		prompt "light wake up timer enable"
+		default n
+		help
+		灯光唤醒
+
+	config LIGHT_TM_WAKE_DP
+		int
+		prompt "light wakeup dpid"
+		range 1 999
+		default 32
+		depends on ENABLE_LIGHT_TM_WAKE
+		help
+		灯光唤醒DP	
+		
+	config ENABLE_LIGHT_TM_RANDOM
+		bool
+		prompt "light random timer enable"
+		default y
+		help
+		灯光随机定时功能
+
+	config LIGHT_TM_RANDOM_DP
+		int
+		prompt "light random timer dpid"
+		range 1 999
+		default 210
+		depends on ENABLE_LIGHT_TM_RANDOM
+		help
+		随机定时DP
+
+	config ENABLE_LIGHT_TM_CYCLE
+		bool
+		prompt "light cycle timer enable"
+		default y
+		help
+		灯光循环定时功能
+
+	config LIGHT_TM_CYCLE_DP
+		int
+		prompt "light cycle timer dpid"
+		range 1 999
+		default 209
+		depends on ENABLE_LIGHT_TM_CYCLE
+		help
+		循环定时DP
+endif

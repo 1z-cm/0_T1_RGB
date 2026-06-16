@@ -1,0 +1,6 @@
+# Ktuyaconf
+
+config ENABLE_TIMER
+    bool "ENABLE_TIMER: support hardware timer"
+    default n
+

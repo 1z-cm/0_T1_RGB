@@ -1,0 +1,90 @@
+if TY_CATEGORY_TP_LIGHT
+	menu "light basic configuration"
+	
+choice
+    prompt "light product type"
+	default LIGHT_PRRODUCT_DIMMER
+	
+	config LIGHT_PRRODUCT_DIMMER
+		bool "light product dimmer"
+		help
+		全彩产品 如吸顶灯,球泡灯
+
+	config LIGHT_PRRODUCT_PIXELS
+		bool "light product pixels leds"
+		help
+		幻彩产品 如幻彩灯带
+		
+endchoice	
+
+	config LIGHT_DEV_NAME
+		string
+		default "light_dev"
+		prompt "light device name"
+		help
+		light device name 
+
+	config ENABLE_LIGHT_POWER_OFF_MEMORY
+		bool 
+		default y
+		prompt "power off memory function enable"
+		help
+		断电记忆: 记忆灯光控制相关的数据
+
+	config ENABLE_LIGHT_POWER_T20
+		int
+		prompt "device power t20 enable"
+		range 1 1 if ENABLE_TY_LOAD_OEM_PAR
+		range 0 1
+		default 1
+		help
+		t20低功耗模式是否打开,0: 不打开, 1: 打开
+
+	menuconfig ENABLE_NVS_STORAGE
+		bool
+		default n
+		prompt "nvs storage enable"
+		help
+		NVS存储使能, NVS是一块存储小数据量的FLASH存储区
+
+	if ENABLE_NVS_STORAGE
+		comment "nvs storage configuration"
+
+		config NVS_STORAGE_START_ADDRESS
+			hex
+			default 0x1F1000
+			prompt "nvs storage start address"
+			help
+			nvs storage start address
+		
+		config NVS_STORAGE_END_ADDRESS
+			hex
+			default 0x1F4000
+			prompt "nvs storage end address"
+			help
+			nvs storage end address
+	endif
+
+	config LIGHT_STORAGE_DELAY
+		int
+		prompt "light storage delay time(s)"
+		range 0 500
+		default 5
+		help
+		照明应用数据存储延迟时间(s)
+
+	config ENABLE_LIGHT_WHITE_COLOR_COEXIST
+		bool
+		default n
+		prompt "white color coexistence enable"
+		help
+		白光彩光共存使能
+
+	################### 设备主驱动配置 ####################
+	rsource "./DRIVERconfig"
+
+	################### 色彩参数配置 ####################
+	rsource "./COLORconfig"
+		
+	endmenu
+endif
